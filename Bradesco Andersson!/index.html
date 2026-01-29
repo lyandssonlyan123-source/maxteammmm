@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-pt-[100px]">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Max team | High Performance Nutrition</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Montserrat:wght@800;900&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --max-green: #22c55e;
+        --max-gold: #C9A24D;
+      }
+      body {
+        font-family: 'Poppins', sans-serif;
+        scroll-behavior: smooth;
+        background-color: #050505;
+        color: #fafafa;
+        overflow-x: hidden;
+        margin: 0;
+      }
+      .font-heading {
+        font-family: 'Montserrat', sans-serif;
+      }
+      
+      /* Sistema de Revelação de Seções */
+      .reveal {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        will-change: opacity, transform;
+      }
+
+      .reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Scrollbar Personalizada */
+      ::-webkit-scrollbar { width: 8px; }
+      ::-webkit-scrollbar-track { background: #09090b; }
+      ::-webkit-scrollbar-thumb { background: #27272a; border-radius: 10px; }
+      ::-webkit-scrollbar-thumb:hover { background: var(--max-green); }
+
+      /* Efeitos Visuais */
+      .noise-overlay {
+        position: fixed;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        opacity: .03;
+        z-index: 9999;
+        pointer-events: none;
+        background-image: url("https://grainy-gradients.vercel.app/noise.svg");
+      }
+
+      .glass {
+        background: rgba(255, 255, 255, 0.03);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      @keyframes spin {
+        to { transform: rotate(360deg); }
+      }
+      
+      @keyframes float {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-10px); }
+      }
+      .animate-float { animation: float 4s ease-in-out infinite; }
+
+      @keyframes cta-pulse {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.02); }
+      }
+      .animate-dynamic-button { animation: cta-pulse 2s infinite ease-in-out; }
+    </style>
+    
+    <script type="importmap">
+{
+  "imports": {
+    "lucide-react": "https://esm.sh/lucide-react@0.460.0",
+    "react": "https://esm.sh/react@19.0.0",
+    "react-dom": "https://esm.sh/react-dom@19.0.0",
+    "react-dom/client": "https://esm.sh/react-dom@19.0.0/client",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "react/": "https://esm.sh/react@^19.2.4/"
+  }
+}
+</script>
+  <link rel="stylesheet" href="/index.css">
+</head>
+  <body class="selection:bg-green-500/30 selection:text-green-500">
+    <div class="noise-overlay"></div>
+    
+    <div id="root">
+      <!-- Loader Inicial para evitar tela preta durante hidratação -->
+      <div style="height: 100vh; display: flex; align-items: center; justify-content: center; background: #050505;">
+        <div style="width: 40px; height: 40px; border: 3px solid #1a1a1a; border-top-color: #22c55e; border-radius: 50%; animation: spin 1s linear infinite;"></div>
+      </div>
+    </div>
+
+    <!-- Script de Entrada -->
+    <script type="module" src="index.tsx"></script>
+
+    <script>
+      // Lógica de Revelação Otimizada
+      function handleReveal() {
+        const reveals = document.querySelectorAll(".reveal");
+        const windowHeight = window.innerHeight;
+        reveals.forEach(el => {
+          const elementTop = el.getBoundingClientRect().top;
+          const elementVisible = 100;
+          if (elementTop < windowHeight - elementVisible) {
+            el.classList.add("active");
+          }
+        });
+      }
+      
+      // Ativa revelação no scroll e no carregamento
+      window.addEventListener("scroll", handleReveal);
+      window.addEventListener("load", () => {
+        handleReveal();
+        // Fallback de segurança: forçar visibilidade se o React demorar
+        setTimeout(handleReveal, 2000);
+      });
+
+      // Garantir que as seções fiquem visíveis se o script falhar
+      setTimeout(() => {
+        const root = document.getElementById('root');
+        if (root && root.innerHTML.includes('animation: spin')) {
+           console.warn("React mounting taking longer than expected...");
+        }
+      }, 5000);
+    </script>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
